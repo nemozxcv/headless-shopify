@@ -1,0 +1,30 @@
+# Shopify Visual OS — Phase 8 SaaS setup
+# Copy these entries into apps/demo/.env.local. Do not overwrite existing values.
+
+# PostgreSQL / Drizzle
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
+DATABASE_POOL_MAX=10
+
+# Better Auth
+BETTER_AUTH_URL=http://localhost:3001
+APP_URL=http://localhost:3001
+BETTER_AUTH_SECRET=REPLACE_WITH_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
+AUTH_REQUIRE_EMAIL_VERIFICATION=false
+
+# Transactional email (Resend). Required for email verification and invitations.
+RESEND_API_KEY=
+EMAIL_FROM=Shopify Visual OS <no-reply@your-verified-domain.com>
+
+# Shopify OAuth app credentials. Register the callback URL in the Shopify app settings.
+SHOPIFY_API_KEY=
+SHOPIFY_API_SECRET=
+SHOPIFY_SCOPES=read_products,read_content,read_themes
+SHOPIFY_ADMIN_API_VERSION=2026-10
+SHOPIFY_OAUTH_REDIRECT_URI=http://localhost:3001/api/shopify/oauth/callback
+
+# 32-byte AES-256 key, base64 encoded. Generate independently of BETTER_AUTH_SECRET.
+SHOPIFY_TOKEN_ENCRYPTION_KEY=REPLACE_WITH_BASE64_32_BYTE_KEY
+
+# Billing is a schema and UI foundation only in Phase 8. No charges are processed.
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=

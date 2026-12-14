@@ -1,0 +1,17 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
+import type { ShopifyWidgetVariant } from "../../../../lib/shopify-widget-types";
+import styles from "../../../widgets/widgets.module.css";
+type ProductResponse = { product?: { variants: ShopifyWidgetVariant[]; options: Array<{ name: string; values: string[] }> }; error?: string };
+export default function VariantSelectorView({ productHandle, syncKey, showPrice }: { productHandle: string; syncKey: string; showPrice: boolean }) {
+  const [variants, setVariants] = useState<ShopifyWidgetVariant[]>([]);
+  const [options, setOptions] = useState<Array<{ name: string; values: string[] }>>([]);
+  const [selected, setSelected] = useState<Record<string,string>>({});
+  const [error, setError] = useState("");
+  useEffect(() => { if (!productHandle.trim()) { setError("Add a product handle to load variants."); return; } const controller = new AbortController(); fetch(`/api/shopify/product?handle=${encodeURIComponent(productHandle.trim())}`, { signal: controller.signal }).then(async (response) => { const result = await response.json() as ProductResponse; if (!response.ok) throw new Error(result.error || "Unable to load variants."); const nextVariants = result.product?.variants || []; const nextOptions = result.product?.options || []; setVariants(nextVariants); setOptions(nextOptions); const first = nextVariants.find((variant) => variant.availableForSale) || nextVariants[0]; if (first) { const values = Object.fromEntries(first.selectedOptions.map((option) => [option.name, option.value])); setSelected(values); window.dispatchEvent(new CustomEvent("visos:variant-selected", { detail: { syncKey, variantId: first.id, availableForSale: first.availableForSale, price: first.price.amount } })); } }).catch((reason: unknown) => { if (reason instanceof Error && reason.name !== "AbortError") setError(reason.message); }); return () => controller.abort(); }, [productHandle, syncKey]);
+  const variant = useMemo(() => variants.find((item) => item.selectedOptions.every((option) => selected[option.name] === option.value)), [variants, selected]);
+  const update = (name: string, value: string) => { const next = { ...selected, [name]: value }; setSelected(next); const match = variants.find((item) => item.selectedOptions.every((option) => next[option.name] === option.value)); window.dispatchEvent(new CustomEvent("visos:variant-selected", { detail: { syncKey, variantId: match?.id || "", availableForSale: Boolean(match?.availableForSale), price: match?.price.amount || "" } })); };
+  if (error) return <p className={styles.widgetError}>{error}</p>;
+  if (!variants.length) return <p className={styles.widgetStatus}>Loading product options…</p>;
+  return <div className={styles.variantSelector}>{options.map((option) => <div className={styles.variantOption} key={option.name}><label htmlFor={`variant-${syncKey}-${option.name}`}>{option.name}</label><select id={`variant-${syncKey}-${option.name}`} value={selected[option.name] || ""} onChange={(event) => update(option.name, event.target.value)}>{option.values.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>)}{variant && showPrice && <strong>{new Intl.NumberFormat("en-IN", { style: "currency", currency: variant.price.currencyCode }).format(Number(variant.price.amount))}</strong>}{variant && !variant.availableForSale && <p className={styles.widgetError}>This variant is currently unavailable.</p>}</div>;
+}

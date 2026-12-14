@@ -1,0 +1,156 @@
+.editorRoot {
+  --studio-bg: #f4f5f8;
+  --studio-surface: #ffffff;
+  --studio-text: #202737;
+  --studio-muted: #7b8495;
+  --studio-border: #e6e9ef;
+  --studio-accent: #5751d8;
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--studio-bg);
+  color: var(--studio-text);
+}
+
+.topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  flex: 0 0 64px;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--studio-border);
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--studio-text);
+  box-shadow: 0 1px 3px rgba(20, 28, 45, 0.035);
+}
+
+.brandArea { display: flex; min-width: 158px; align-items: center; gap: 10px; }
+.brandMark { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 10px; background: #171d2d; color: #fff; }
+.brandCopy { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+.brandName { color: #172033; font-size: 12px; font-weight: 850; letter-spacing: .13em; }
+.brandProduct { color: #8b94a4; font-size: 8px; font-weight: 750; letter-spacing: .15em; }
+.pageContext { display: flex; min-width: 90px; flex: 1 1 160px; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; }
+.contextLabel { color: #99a1af; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.contextDivider { color: #c7cdd6; font-size: 13px; }
+.pageName { overflow: hidden; color: #354056; font-size: 12px; font-weight: 700; text-overflow: ellipsis; text-transform: capitalize; }
+.draftPill { flex: 0 0 auto; padding: 4px 7px; border: 1px solid #ebeef2; border-radius: 999px; background: #f8f9fb; color: #7c8595; font-size: 9px; font-weight: 700; }
+.publishedPill { border-color: #d6efe2; background: #effaf4; color: #237a50; }
+.centerTools { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; }
+.historyGroup, .viewportGroup, .toolbar, .panelActions { display: flex; align-items: center; gap: 4px; }
+.toolbar { flex: 0 0 auto; gap: 7px; }
+.toolbarDivider { width: 1px; height: 23px; margin: 0 3px; background: #e9ecf1; }
+.iconButton, .viewportButton { display: inline-grid; width: 31px; height: 31px; place-items: center; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #697487; cursor: pointer; transition: background 140ms ease, color 140ms ease, border-color 140ms ease; }
+.iconButton:hover, .viewportButton:hover { border-color: #e7eaf0; background: #f5f6f9; color: #27344a; }
+.iconButton:disabled { cursor: not-allowed; opacity: .35; }
+.iconButtonActive, .viewportActive { border-color: #dedcff; background: #f1f0ff; color: #514bd2; }
+.secondaryButton { display: inline-flex; min-height: 33px; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box; padding: 0 10px; border: 1px solid #e4e7ed; border-radius: 8px; background: #fff; color: #4d596d; font-family: inherit; font-size: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 140ms ease, border-color 140ms ease, color 140ms ease; }
+.secondaryButton:hover { border-color: #cbd2de; background: #f8f9fb; color: #1f2a3d; }
+.secondaryButtonActive { border-color: #d9d6ff; background: #f3f1ff; color: #5046d8; }
+.saveState { display: inline-flex; align-items: center; gap: 5px; color: #718093; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.saveState svg { color: #15966b; }
+.publishActions { display: flex; align-items: center; margin-left: 2px; }
+.publishActions :global(button) { min-height: 34px; border-radius: 8px; font-size: 10px; font-weight: 750; }
+
+.editorRoot :global(.Puck) {
+  --puck-color-surface: #fff;
+  --puck-color-surface-subtle: #fbfcfd;
+  --puck-color-surface-muted: #f3f5f8;
+  --puck-color-surface-inverse: #20283a;
+  --puck-color-border: #e6e9ef;
+  --puck-color-border-hover: #cbd2de;
+  --puck-color-border-muted: #eff1f5;
+  --puck-color-text: #202a3b;
+  --puck-color-text-secondary: #687488;
+  --puck-color-text-muted: #929bac;
+  --puck-color-interactive: #5a55dc;
+  --puck-color-interactive-hover: #4e49c8;
+  --puck-color-interactive-active: #433eb4;
+  --puck-color-interactive-subtle: #f1f0ff;
+  --puck-color-interactive-soft: #f5f4ff;
+  --puck-color-focus-ring: #7772ed;
+  height: calc(100dvh - 64px) !important;
+  min-height: 0;
+  background: var(--studio-bg);
+}
+
+.editorRoot :global(.PuckLayout-inner) { background: #f4f5f8; }
+.editorRoot :global(.PuckLayout-nav) { background: #fbfcfd; border-color: #e7eaf0; }
+.editorRoot :global(.PuckCanvas) { background: #f0f2f6; }
+.editorRoot :global(.PuckCanvas-root) { box-shadow: 0 12px 34px rgba(28, 36, 54, .09); outline-color: #e0e4ec; }
+.editorRoot :global(.PuckFields) { background: #fff; }
+.editorRoot :global(.PuckLayout-sidebar) { background: #fff; }
+.editorRoot :global(.PuckPluginTab) { background: #fff; }
+.editorRoot :global(.PuckPluginTab-body) { background: #fff; }
+.editorRoot :global(.PuckHeader) { border-color: #e7eaf0; }
+.editorRoot :global(.PuckFields-field) { color: #596579; }
+.editorRoot :global(.PuckLayout) { height: 100%; }
+
+.notFound { display: grid; min-height: 100dvh; place-items: center; padding: 24px; background: #f6f7f9; }
+.notFoundCard { width: min(100%, 390px); box-sizing: border-box; padding: 34px; border: 1px solid #e6e9ef; border-radius: 16px; background: #fff; text-align: center; box-shadow: 0 12px 36px rgba(25, 34, 54, .06); }
+.notFoundIcon { display: inline-grid; width: 44px; height: 44px; place-items: center; border-radius: 13px; background: #f0efff; color: #5852d8; }
+.notFoundCard h1 { margin: 18px 0 8px; color: #1b2435; font-size: 21px; letter-spacing: -.035em; }
+.notFoundCard p { margin: 0 0 18px; color: #748094; font-size: 13px; line-height: 1.6; }
+.notFoundCard a { color: #514bd1; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 1180px) {
+  .topbar { gap: 10px; padding: 0 12px; }
+  .brandArea { min-width: 135px; }
+  .centerTools { gap: 5px; }
+  .saveState span { display: none; }
+}
+
+@media (max-width: 900px) {
+  .pageContext { display: none; }
+  .centerTools { margin-left: auto; }
+  .toolbar { margin-left: 0; }
+}
+
+@media (max-width: 660px) {
+  .topbar { min-height: 56px; flex-basis: 56px; gap: 6px; padding: 0 8px; }
+  .brandArea { min-width: auto; gap: 7px; }
+  .brandMark { width: 30px; height: 30px; flex-basis: 30px; }
+  .brandProduct, .saveState, .toolbarDivider, .secondaryButton span, .panelActions { display: none; }
+  .brandName { font-size: 10px; }
+  .centerTools { gap: 3px; }
+  .viewportButton, .iconButton { width: 28px; height: 29px; }
+  .toolbar { gap: 4px; }
+  .secondaryButton { width: 30px; min-height: 30px; padding: 0; }
+  .publishActions :global(button) { min-height: 30px; padding: 0 8px; }
+  .editorRoot :global(.Puck) { height: calc(100dvh - 56px) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconButton, .viewportButton, .secondaryButton { transition: none; }
+}
+
+
+.viewportWidthControl {
+  display: inline-flex;
+  height: 29px;
+  align-items: center;
+  gap: 3px;
+  box-sizing: border-box;
+  margin-left: 2px;
+  padding: 0 6px;
+  border: 1px solid #e6e9ef;
+  border-radius: 7px;
+  background: #fff;
+  color: #98a1af;
+  font: 9px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.viewportWidthControl:focus-within { border-color: #bdb8ff; box-shadow: 0 0 0 2px rgba(91, 82, 220, .08); }
+.viewportWidthControl input { width: 43px; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: #485469; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.viewportWidthControl input::-webkit-inner-spin-button, .viewportWidthControl input::-webkit-outer-spin-button { margin: 0; appearance: none; }
+@media (max-width: 660px) {
+  .viewportWidthControl { width: 42px; justify-content: center; padding: 0 3px; }
+  .viewportWidthControl input { width: 28px; }
+  .viewportWidthControl span { display: none; }
+}

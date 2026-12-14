@@ -1,0 +1,43 @@
+SHOPIFY VISUAL OS — PHASE 1 EDITOR SHELL
+
+IMPORTANT: This is an overlay ZIP. Its internal paths are relative to the INNER
+puck-main project directory (the folder that contains apps/, packages/ and
+pnpm-workspace.yaml). Do NOT extract it into the outer Downloads/puck-main
+repository folder if that folder contains the nested puck-main directory.
+
+FILES INCLUDED
+- apps/demo/app/[...puckPath]/client.tsx       (complete replacement)
+- apps/demo/app/[...puckPath]/client.module.css (new file)
+
+The update preserves the existing Puck editing engine, the registered widgets,
+the current Shopify API routes, and the current config. It adds a custom Visual
+OS top bar, working panel visibility controls, preview-mode toggle, page preview
+link, local browser autosave status, and custom editor styling. The existing
+Puck canvas, widget drawer, outline plugin, and fields inspector remain in use.
+
+BEFORE EXTRACTING
+1. Stop the development server with Ctrl+C.
+2. Make a backup of:
+   apps/demo/app/[...puckPath]/client.tsx
+
+EXTRACT
+Extract this ZIP directly into the INNER puck-main folder and allow the
+client.tsx file to be overwritten. The archive does not contain a nested
+puck-main/ directory and does not modify .env.local or Shopify API files.
+
+TEST IN POWERSHELL
+cd C:\Users\n3mov\Downloads\puck-main\puck-main
+fnm use 26
+node -v
+pnpm --filter demo exec tsc --noEmit
+pnpm dev
+
+Open http://localhost:3000/edit (or the port reported by Next.js).
+
+NOTES
+- The current project stores editor page data in browser localStorage. The
+  header status therefore says that changes are saved in this browser, not to a
+  production database.
+- The desktop/tablet/mobile viewport controls remain Puck's native controls.
+- This is the Phase 1 custom editor-shell milestone, not the complete design
+  engine, widget library, persistent database, or production publishing system.
